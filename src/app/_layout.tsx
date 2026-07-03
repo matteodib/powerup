@@ -7,7 +7,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 import { db, expoSyncDb } from '../../db/client';
 import migrations from "../../drizzle/migrations";
-import useSeeder from '../../hooks/useSeeder';
+import useSeeder from '@/hooks/useSeeder';
 
 SplashScreen.preventAutoHideAsync();
 
