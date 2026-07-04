@@ -4,11 +4,10 @@
  */
 
 import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useAnimeTheme } from '@/contexts/anime-theme-context';
 
 export function useTheme() {
-  const scheme = useColorScheme();
-  const theme = scheme === 'unspecified' ? 'light' : scheme;
+  const {animeThemeKey} = useAnimeTheme()
 
-  return Colors[theme];
+  return Colors["dbz"];
 }

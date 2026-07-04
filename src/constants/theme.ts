@@ -8,14 +8,14 @@ import '@/global.css';
 import { Platform } from 'react-native';
 
 export const Colors = {
-  light: {
+  dbz: {
     text: '#000000',
     background: '#ffffff',
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
   },
-  dark: {
+  onp: {
     text: '#ffffff',
     background: '#000000',
     backgroundElement: '#212225',
@@ -24,7 +24,7 @@ export const Colors = {
   },
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeColor = keyof typeof Colors.dbz & keyof typeof Colors.onp;
 
 export const Fonts = Platform.select({
   ios: {

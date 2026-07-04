@@ -1,0 +1,1 @@
+export const animeThemeEnum = ['dbz', 'onp'] as const
