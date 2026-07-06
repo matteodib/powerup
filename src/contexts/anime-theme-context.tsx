@@ -1,5 +1,6 @@
 import { Colors } from '@/constants/theme';
 import { animeThemeService } from '@/services/anime-theme.service';
+import { AnimeTheme } from '@/types/anime-theme';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
@@ -16,12 +17,14 @@ const AnimeThemeContext = createContext<AnimeThemeContextValue | undefined>(unde
 
 export function AnimeThemeProvider({ children }: { children: ReactNode }) {
   const [animeThemeKey, setAnimeThemeKey] = useState(DEFAULT_THEME)
+  const {data}: {data: AnimeTheme[]} = useLiveQuery(animeThemeService.getActiveTheme())
 
   useEffect(() => {
-    animeThemeService.getActiveTheme().then(res => {
-      console.log(res)
-    })
-  }, [])
+    if(data && data[0]) {
+      setAnimeThemeKey(data[0].code)
+    }
+    console.log(data)
+  }, [data])
 
   const changeAnimeTheme = async (id: number) => {
   }
