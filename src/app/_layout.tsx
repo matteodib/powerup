@@ -13,7 +13,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function TabLayout() {
   const { success, error } = useMigrations(db, migrations);
-  const { success: seeded, error: seederError } = useSeeder(db)
+  const { success: seeded, error: seederError } = useSeeder(db, success)
   useDrizzleStudio(expoSyncDb);
   
   return (
